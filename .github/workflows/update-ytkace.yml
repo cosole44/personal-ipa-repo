@@ -1,5 +1,5 @@
 
-name: Update YTKACE source
+name: Update iOS App Repository
 
 on:
   schedule:
@@ -29,24 +29,30 @@ jobs:
 
           req = urllib.request.Request(
               url,
-              headers={"Accept": "application/vnd.github+json"}
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "Selecte-GBox"
+              }
           )
 
           with urllib.request.urlopen(req) as r:
               release = json.load(r)
 
           version = release["tag_name"].lstrip("v")
-          now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+          now = datetime.now(timezone.utc).strftime(
+              "%Y-%m-%dT%H:%M:%S+0000"
+          )
 
           apps = []
 
-          for asset in release["assets"]:
+          # YTKACE
+          for asset in release.get("assets", []):
               filename = asset["name"]
 
               if not filename.lower().endswith(".ipa"):
                   continue
 
-              is_ios16 = "_ios16_" in filename.lower()
+              is_ios16 = "ios16" in filename.lower()
 
               apps.append({
                   "appType": "SELF_SIGN",
@@ -56,25 +62,27 @@ jobs:
                   "appVersion": version,
                   "appPackage": asset["browser_download_url"],
                   "appDescription": (
-                      "YTKACE for iOS 16 and newer"
+                      "YTKACE for iOS 16"
                       if is_ios16 else
                       "YTKACE for iOS 17 and newer"
                   )
               })
 
-              apps.append({
-                  "appType": "SELF_SIGN",
-                  "appCateIndex": 1,
-                  "appUpdateTime": now,
-                  "appName": "EeveeSpotify",
-                  "appVersion": "7.5.1",
-                  "appPackage": "https://files.catbox.moe/spu47h.ipa",
-                  "appDescription": "Spotify 9.2.2 with EeveeSpotify 7.5.1"
-              })
+          # EeveeSpotify
+          apps.append({
+              "appType": "SELF_SIGN",
+              "appCateIndex": 1,
+              "appUpdateTime": now,
+              "appName": "EeveeSpotify",
+              "appVersion": "7.5.1",
+              "appPackage": "https://files.catbox.moe/spu47h.ipa",
+              "appDescription": "Spotify 9.2.2 with EeveeSpotify 7.5.1"
+          })
 
-          if not apps:
-              raise RuntimeError("No IPA files found!")
+          if not any(app["appName"].startswith("YTKACE") for app in apps):
+              raise RuntimeError("No YTKACE IPA files found!")
 
+          # Update source.json
           with open("source.json", encoding="utf-8") as f:
               source = json.load(f)
 
@@ -85,15 +93,23 @@ jobs:
               json.dump(source, f, ensure_ascii=False, indent=2)
               f.write("\n")
 
-          print(f"Updated YTKACE {version}: {len(apps)} IPA files")
+          print(f"Repository updated: {len(apps)} applications")
+
+          for app in apps:
+              print(f"- {app['appName']} {app['appVersion']}")
+
           PY
 
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add source.json
-          git diff --cached --quiet || (
-            git commit -m "Update YTKACE release"
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update iOS app repository"
             git push
-          )
+          else
+            echo "No changes detected"
+          fi
