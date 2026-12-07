@@ -1,8 +1,16 @@
 {
-  "name": "Selecte",
-  "description": "Selecte GBox Repository",
-  "icon": "https://selecte.cc/icon.png",
-  "maintainer": "Oleg",
-  "website": "https://selecte.cc",
-  "packages": []
+  "version": "1.1.2",
+  "sourceName": "Selecte",
+  "sourceAuthor": "Oleg",
+  "sourceLinkTitle": "Website",
+  "sourceLinkUrl": "https://selecte.cc",
+  "sourceImage": "",
+  "sourceUpdateTime": "2026-12-07T19:00:00+0500",
+  "sourceDescription": "Selecte iOS App Repository",
+  "appCategories": [
+    "Утилиты",
+    "Приложения",
+    "Игры"
+  ],
+  "appRepositories": []
 }
