@@ -1,0 +1,89 @@
+
+name: Update YTKACE source
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate GBox source
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.request
+          from datetime import datetime, timezone
+
+          repo = "itzzace/YTKACE"
+          url = f"https://api.github.com/repos/{repo}/releases/latest"
+
+          req = urllib.request.Request(
+              url,
+              headers={"Accept": "application/vnd.github+json"}
+          )
+
+          with urllib.request.urlopen(req) as r:
+              release = json.load(r)
+
+          version = release["tag_name"].lstrip("v")
+          now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+0000")
+
+          apps = []
+
+          for asset in release["assets"]:
+              filename = asset["name"]
+
+              if not filename.lower().endswith(".ipa"):
+                  continue
+
+              is_ios16 = "_ios16_" in filename.lower()
+
+              apps.append({
+                  "appType": "SELF_SIGN",
+                  "appCateIndex": 1,
+                  "appUpdateTime": now,
+                  "appName": "YTKACE (iOS 16)" if is_ios16 else "YTKACE",
+                  "appVersion": version,
+                  "appPackage": asset["browser_download_url"],
+                  "appDescription": (
+                      "YTKACE for iOS 16 and newer"
+                      if is_ios16 else
+                      "YTKACE for iOS 17 and newer"
+                  )
+              })
+
+          if not apps:
+              raise RuntimeError("No IPA files found!")
+
+          with open("source.json", encoding="utf-8") as f:
+              source = json.load(f)
+
+          source["sourceUpdateTime"] = now
+          source["appRepositories"] = apps
+
+          with open("source.json", "w", encoding="utf-8") as f:
+              json.dump(source, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print(f"Updated YTKACE {version}: {len(apps)} IPA files")
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git diff --cached --quiet || (
+            git commit -m "Update YTKACE release"
+            git push
+          )
