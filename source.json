@@ -5,12 +5,31 @@
   "sourceLinkTitle": "Website",
   "sourceLinkUrl": "https://selecte.cc",
   "sourceImage": "",
-  "sourceUpdateTime": "2026-12-07T19:00:00+0500",
+  "sourceUpdateTime": "2026-12-07T14:54:24+0000",
   "sourceDescription": "Selecte iOS App Repository",
   "appCategories": [
     "Утилиты",
     "Приложения",
     "Игры"
   ],
-  "appRepositories": []
+  "appRepositories": [
+    {
+      "appType": "SELF_SIGN",
+      "appCateIndex": 1,
+      "appUpdateTime": "2026-12-07T14:54:24+0000",
+      "appName": "YTKACE",
+      "appVersion": "1.2.0",
+      "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.2.0/YTKACE_1.2.0_YouTube_21.47.6.ipa",
+      "appDescription": "YTKACE for iOS 17 and newer"
+    },
+    {
+      "appType": "SELF_SIGN",
+      "appCateIndex": 1,
+      "appUpdateTime": "2026-12-07T14:54:24+0000",
+      "appName": "YTKACE (iOS 16)",
+      "appVersion": "1.2.0",
+      "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.2.0/YTKACE_1.2.0_YouTube_iOS16_21.33.6.ipa",
+      "appDescription": "YTKACE for iOS 16 and newer"
+    }
+  ]
 }
