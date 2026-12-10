@@ -5,7 +5,7 @@
   "sourceLinkTitle": "Website",
   "sourceLinkUrl": "https://selecte.cc",
   "sourceImage": "",
-  "sourceUpdateTime": "2026-12-09T19:50:33+0000",
+  "sourceUpdateTime": "2026-12-10T12:31:08+0000",
   "sourceDescription": "Selecte iOS App Repository",
   "appCategories": [
     "Утилиты",
@@ -16,7 +16,7 @@
     {
       "appType": "SELF_SIGN",
       "appCateIndex": 1,
-      "appUpdateTime": "2026-12-09T19:50:33+0000",
+      "appUpdateTime": "2026-12-10T12:31:08+0000",
       "appName": "YTKACE",
       "appVersion": "1.2.1",
       "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.2.1/YTKACE_1.2.1_YouTube_21.49.5.ipa",
@@ -25,7 +25,7 @@
     {
       "appType": "SELF_SIGN",
       "appCateIndex": 1,
-      "appUpdateTime": "2026-12-09T19:50:33+0000",
+      "appUpdateTime": "2026-12-10T12:31:08+0000",
       "appName": "YTKACE (iOS 16)",
       "appVersion": "1.2.1",
       "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.2.1/YTKACE_1.2.1_YouTube_iOS16_21.33.6.ipa",
@@ -34,7 +34,7 @@
     {
       "appType": "SELF_SIGN",
       "appCateIndex": 1,
-      "appUpdateTime": "2026-12-09T19:50:33+0000",
+      "appUpdateTime": "2026-12-10T12:31:08+0000",
       "appName": "EeveeSpotify",
       "appVersion": "7.5.1",
       "appPackage": "https://files.catbox.moe/spu47h.ipa",
