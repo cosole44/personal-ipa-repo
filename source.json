@@ -5,7 +5,7 @@
   "sourceLinkTitle": "Website",
   "sourceLinkUrl": "https://selecte.cc",
   "sourceImage": "",
-  "sourceUpdateTime": "2026-12-21T13:58:38+0000",
+  "sourceUpdateTime": "2026-12-21T23:57:48+0000",
   "sourceDescription": "Selecte iOS App Repository",
   "appCategories": [
     "Утилиты",
@@ -16,25 +16,25 @@
     {
       "appType": "SELF_SIGN",
       "appCateIndex": 1,
-      "appUpdateTime": "2026-12-21T13:58:38+0000",
+      "appUpdateTime": "2026-12-21T23:57:48+0000",
       "appName": "YTKACE",
-      "appVersion": "1.2.2",
-      "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
+      "appVersion": "1.3.0",
+      "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.3.0/YTKACE_1.3.0_YouTube_21.51.1.ipa",
       "appDescription": "YTKACE for iOS 17 and newer"
     },
     {
       "appType": "SELF_SIGN",
       "appCateIndex": 1,
-      "appUpdateTime": "2026-12-21T13:58:38+0000",
+      "appUpdateTime": "2026-12-21T23:57:48+0000",
       "appName": "YTKACE (iOS 16)",
-      "appVersion": "1.2.2",
-      "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa",
+      "appVersion": "1.3.0",
+      "appPackage": "https://github.com/itzzace/ytkace/releases/download/v1.3.0/YTKACE_1.3.0_YouTube_iOS16_21.33.6.ipa",
       "appDescription": "YTKACE for iOS 16"
     },
     {
       "appType": "SELF_SIGN",
       "appCateIndex": 1,
-      "appUpdateTime": "2026-12-21T13:58:38+0000",
+      "appUpdateTime": "2026-12-21T23:57:48+0000",
       "appName": "EeveeSpotify",
       "appVersion": "7.5.1",
       "appPackage": "https://files.catbox.moe/spu47h.ipa",
